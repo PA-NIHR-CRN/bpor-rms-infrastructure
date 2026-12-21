@@ -26,6 +26,16 @@ resource "aws_cloudwatch_metric_alarm" "ecs_mailout_timeout_error_alarm" {
 
   treat_missing_data = "notBreaching"
 
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
+  }
+  
   tags = {
     Name        = "${var.account}-cloudwatch-alarm-${var.env}-${var.system}-${var.app}-campaign-mailout-timeout"
     Environment = var.env
