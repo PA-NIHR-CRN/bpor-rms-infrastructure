@@ -30,6 +30,16 @@ resource "aws_cloudwatch_metric_alarm" "latency95" {
     Stage   = var.api_gateway_stage[count.index]
   }
 
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
+  }
+
   tags = {
     Name        = "${var.api_gateway_list[count.index]}-95-latency-alarm"
     Environment = var.env
@@ -56,6 +66,16 @@ resource "aws_cloudwatch_metric_alarm" "latency99" {
   dimensions = {
     ApiName = var.api_gateway_list[count.index]
     Stage   = var.api_gateway_stage[count.index]
+  }
+
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
   }
 
   tags = {
@@ -129,6 +149,16 @@ resource "aws_cloudwatch_metric_alarm" "fourRate" {
     return_data = false
   }
 
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
+  }
+  
   tags = {
     Name        = "${var.api_gateway_list[count.index]}-4xx-error-alarm"
     Environment = var.env
@@ -198,6 +228,16 @@ resource "aws_cloudwatch_metric_alarm" "fiveRate" {
     }
 
     return_data = false
+  }
+
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
   }
 
   tags = {

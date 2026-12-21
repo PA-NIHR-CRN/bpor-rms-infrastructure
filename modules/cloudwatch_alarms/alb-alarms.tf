@@ -17,6 +17,17 @@ resource "aws_cloudwatch_metric_alarm" "httpcode_target_5xx_count" {
     "TargetGroup"  = var.target_group_id
     "LoadBalancer" = var.load_balancer_id
   }
+
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
+  }
+
   tags = {
     Name        = "${var.account}-cloudwatch-${var.env}-${var.system}-${var.app}-alb-tg-high5XXCount"
     Environment = var.env
@@ -44,6 +55,17 @@ resource "aws_cloudwatch_metric_alarm" "httpcode_lb_5xx_count" {
   dimensions = {
     "LoadBalancer" = var.load_balancer_id
   }
+
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
+  }
+
   tags = {
     Name        = "${var.account}-cloudwatch-${var.env}-${var.system}-${var.app}-alb-high5XXCount"
     Environment = var.env
@@ -71,6 +93,17 @@ resource "aws_cloudwatch_metric_alarm" "target_response_time_average" {
     "TargetGroup"  = var.target_group_id
     "LoadBalancer" = var.load_balancer_id
   }
+
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
+  }
+  
   tags = {
     Name        = "${var.account}-cloudwatch-${var.env}-${var.system}-${var.app}-alb-tg-highResponseTime"
     Environment = var.env
@@ -97,6 +130,17 @@ resource "aws_cloudwatch_metric_alarm" "unhealthy_hosts" {
     "TargetGroup"  = var.target_group_id
     "LoadBalancer" = var.load_balancer_id
   }
+
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
+  }
+
   tags = {
     Name        = "${var.account}-cloudwatch-${var.env}-${var.system}-${var.app}-alb-tg-unhealthy-hosts"
     Environment = var.env
